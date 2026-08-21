@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ibrahim Dakdouki | Graphic Design Portfolio</title>
+    <meta name="description"
+        content="Portfolio of Ibrahim Dakdouki — Graphic Design student. Branding, typography, layout, and visual communication.">
+    <meta name="theme-color" content="#FFFFFF">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Outfit for sharp, modern geometric headers; Inter for crisp readability -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           DESIGN TOKENS — LIGHT NAVY BLUE & CRISP WHITE
+           ============================================================ */
+        :root {
+            /* Palette: White & Light Navy Blue Focus */
+            --bg-page: #FFFFFF;
+            /* Pure White */
+            --bg-alt: #F0F4F8;
+            /* Very soft cool blue/gray */
+            --bg-dark: #0F172A;
+            /* Deep Navy / Slate for high contrast text */
+
+            --ink-main: #0F172A;
+            --ink-muted: #64748B;
+
+            --accent-brand: #3B82F6;
+            /* Light Navy / Bright Blue */
+            --accent-dark: #1D4ED8;
+            /* Solid Navy */
+            --accent-light: #EFF6FF;
+            /* Faint blue for highlights */
+
+            /* Borders */
+            --line-thin: 1px solid #E2E8F0;
+            --line-thick: 2px solid var(--accent-brand);
+
+            /* Typography */
+            --font-head: 'Outfit', sans-serif;
+            --font-sans: 'Inter', sans-serif;
+
+            --fs-display: clamp(3.5rem, 9vw, 8rem);
+            /* Slightly adjusted for better mobile scaling */
+            --fs-h2: clamp(2.2rem, 5vw, 4rem);
+            --fs-h3: clamp(1.2rem, 2vw, 1.8rem);
+            --fs-body: 1.05rem;
+            --fs-sm: 0.9rem;
+
+            --nav-h: 80px;
+            --dur: 0.4s;
+            --ease: cubic-bezier(0.25, 1, 0.5, 1);
+            --r-box: 16px;
+        }
+
+        /* ============================================================
+           GLOBAL RESET
+           ============================================================ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--nav-h);
+        }
+
+        body {
+            font-family: var(--font-sans);
+            font-size: var(--fs-body);
+            line-height: 1.6;
+            color: var(--ink-main);
+            background-color: var(--bg-page);
+            overflow-x: hidden;
+        }
+
+        img,
+        video {
+            max-width: 100%;
+            display: block;
+            border-radius: var(--r-box);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ::selection {
+            background: var(--accent-brand);
+            color: #FFFFFF;
+        }
+
+        /* ============================================================
+           TYPOGRAPHY PRIMITIVES
+           ============================================================ */
+        h1,
+        h2,
+        h3 {
+            font-family: var(--font-head);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .technical-label {
+            font-family: var(--font-head);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent-brand);
+        }
+
+        .tech-pill {
+            display: inline-block;
+            font-family: var(--font-head);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.5rem 1.2rem;
+            background: var(--accent-light);
+            color: var(--accent-dark);
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ============================================================
+           LAYOUT SHELL
+           ============================================================ */
+        .wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        .section {
+            padding: 7rem 0;
+            position: relative;
+        }
+
+        .section--alt {
+            background-color: var(--bg-alt);
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .section-header h2 {
+            font-size: var(--fs-h2);
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--ink-muted);
+            max-width: 600px;
+        }
+
+        /* ============================================================
+           NAVBAR (MODERN CLEAN NAVY LINE)
+           ============================================================ */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            height: var(--nav-h);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--accent-brand);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .brand {
+            font-family: var(--font-head);
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--ink-main);
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        .brand span {
+            color: var(--accent-brand);
+        }
+
+        .nav__links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav__link {
+            font-family: var(--font-head);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-muted);
+            transition: color var(--dur) var(--ease);
+        }
+
+        .nav__link:hover {
+            color: var(--accent-brand);
+        }
+
+        .nav__toggle {
+            display: none;
+            background: var(--accent-brand);
+            color: #FFF;
+            border: none;
+            border-radius: 4px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            font-family: var(--font-head);
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        /* ============================================================
+           HERO (NON-STANDARD CENTERED/OVERLAP LAYOUT)
+           ============================================================ */
+        .hero {
+            min-height: 100vh;
+            padding-top: calc(var(--nav-h) + 4rem);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: radial-gradient(circle at top right, var(--accent-light) 0%, var(--bg-page) 50%);
+        }
+
+        .hero__top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: var(--line-thin);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero__title-wrapper {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .hero__title-wrapper h1 {
+            font-size: var(--fs-display);
+            color: var(--bg-dark);
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+            line-height: 0.9;
+        }
+
+        .hero__title-wrapper h1 span {
+            color: var(--accent-brand);
+        }
+
+        /* The Overlapping Component */
+        .hero__overlap-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero__image {
+            width: 350px;
+            height: 450px;
+            border-radius: var(--r-box);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
+            flex-shrink: 0;
+            z-index: 2;
+        }
+
+        .hero__image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero__text-box {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: var(--r-box);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.08);
+            border: 1px solid var(--accent-light);
+            z-index: 1;
+            margin-left: -5rem;
+            /* The Overlap */
+            padding-left: 6rem;
+            /* Make room for the overlap */
+        }
+
+        .hero__text-box p {
+            font-size: 1.1rem;
+            color: var(--ink-muted);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            font-family: var(--font-head);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: var(--accent-brand);
+            color: #FFFFFF;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all var(--dur) var(--ease);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2);
+            width: max-content;
+        }
+
+        .btn:hover {
+            background: var(--accent-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        /* ============================================================
+           PROJECTS (FEATURED WORK - MOVED TO TOP)
+           ============================================================ */
+        .projects-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 6rem;
+        }
+
+        .project-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            align-items: center;
+            background: var(--bg-card);
+            border-radius: var(--r-box);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+            border: 1px solid var(--line-thin);
+            transition: transform var(--dur) var(--ease);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card:nth-child(even) {
+            grid-template-columns: 1fr 1fr;
+            direction: rtl;
+            /* Swap order */
+        }
+
+        .project-card:nth-child(even)>* {
+            direction: ltr;
+            /* Reset text direction */
+        }
+
+        .project__image {
+            width: 100%;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+        }
+
+        .project__image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+            transition: transform 0.6s var(--ease);
+        }
+
+        .project-card:hover .project__image img {
+            transform: scale(1.05);
+        }
+
+        .project__info {
+            padding: 4rem;
+        }
+
+        .project__subtitle {
+            font-family: var(--font-head);
+            color: var(--accent-brand);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .project__title {
+            font-size: 2.2rem;
+            margin: 0 0 1rem 0;
+            color: var(--ink-main);
+        }
+
+        /* ============================================================
+           SKILLS (CLEAN MODERN GRID)
+           ============================================================ */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .skill-group {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: var(--r-box);
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+            border-top: 4px solid var(--accent-brand);
+            transition: transform var(--dur) var(--ease);
+        }
+
+        .skill-group:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-group h3 {
+            font-size: 1.5rem;
+            margin: 0 0 2rem 0;
+            color: var(--bg-dark);
+        }
+
+        .skill-list li {
+            border-bottom: var(--line-thin);
+            padding: 1rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .skill-list li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .skill-list li strong {
+            font-weight: 600;
+            color: var(--ink-main);
+        }
+
+        .skill-list li span {
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+        }
+
+        /* ============================================================
+           MEDIA / ARTIFACTS
+           ============================================================ */
+        .media-layout {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+        }
+
+        .piece {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-card);
+            border-radius: var(--r-box);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+            border: 1px solid var(--accent-light);
+        }
+
+        .piece--video {
+            grid-column: 1 / -1;
+            margin-bottom: 2rem;
+        }
+
+        .piece--tall {
+            grid-column: span 6;
+        }
+
+        .piece__frame {
+            background: var(--bg-alt);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .piece--video .piece__frame {
+            aspect-ratio: 16 / 9;
+        }
+
+        .piece--video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+        }
+
+        .piece--tall .piece__frame {
+            aspect-ratio: 4 / 3;
+        }
+
+        .piece--tall img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+        }
+
+        .piece__caption {
+            padding: 2rem;
+            background: var(--bg-card);
+        }
+
+        .piece__caption h3 {
+            font-size: 1.4rem;
+            margin: 0.5rem 0;
+        }
+
+        .piece__caption p {
+            color: var(--ink-muted);
+        }
+
+        /* ============================================================
+           REFLECTION & EDUCATION
+           ============================================================ */
+        .split-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .prose-editorial h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--bg-dark);
+        }
+
+        .prose-editorial p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: var(--ink-muted);
+        }
+
+        .edu-item {
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border-radius: var(--r-box);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+            border-left: 4px solid var(--accent-brand);
+        }
+
+        .edu-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .edu-item span {
+            font-size: 0.85rem;
+            color: var(--accent-brand);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: block;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .plan-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--ink-muted);
+        }
+
+        .plan-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent-brand);
+            font-size: 1.5rem;
+            line-height: 1;
+            top: -4px;
+        }
+
+        /* ============================================================
+           CREDENTIALS
+           ============================================================ */
+        .cred-table {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .cred-row {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 2rem;
+            background: var(--bg-card);
+            border-radius: var(--r-box);
+            box-shadow: 0 10px 20px rgba(15, 23, 42, 0.04);
+            border: 1px solid var(--accent-light);
+            transition: all var(--dur) var(--ease);
+        }
+
+        .cred-row:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-brand);
+            box-shadow: 0 15px 30px rgba(59, 130, 246, 0.1);
+        }
+
+        .cred-info h3 {
+            font-size: 1.2rem;
+            margin: 0 0 0.2rem 0;
+        }
+
+        .cred-info p {
+            color: var(--ink-muted);
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .cred-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-light);
+            color: var(--accent-brand);
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        .footer {
+            padding: 6rem 0 2rem;
+            background: var(--bg-dark);
+            color: #FFFFFF;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer h2 {
+            font-size: var(--fs-h2);
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+        }
+
+        .footer p {
+            color: #94A3B8;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            max-width: 400px;
+        }
+
+        .footer-mail {
+            font-family: var(--font-head);
+            font-size: 1.5rem;
+            color: var(--accent-brand);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .footer-mail:hover {
+            text-decoration: underline;
+            color: #FFF;
+        }
+
+        .footer h3 {
+            font-size: 0.9rem;
+            color: #94A3B8;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer ul {
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .footer ul a {
+            font-size: 0.95rem;
+            color: #E2E8F0;
+            transition: color 0.2s ease;
+        }
+
+        .footer ul a:hover {
+            color: var(--accent-brand);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+            color: #64748B;
+        }
+
+        /* ============================================================
+           ANIMATIONS
+           ============================================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+        }
+
+        .reveal.is-in {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ============================================================
+           RESPONSIVE (IMPROVED MOBILE)
+           ============================================================ */
+        @media (max-width: 1024px) {
+            .hero__overlap-container {
+                flex-direction: column;
+                gap: 0;
+                align-items: center;
+            }
+
+            .hero__image {
+                width: 100%;
+                max-width: 450px;
+                height: 400px;
+                margin-bottom: -2rem;
+                z-index: 2;
+            }
+
+            .hero__text-box {
+                margin-left: 0;
+                padding: 4rem 2rem 2rem 2rem;
+                margin-top: 0;
+                text-align: center;
+                z-index: 1;
+                border-top: none;
+            }
+
+            .project-card,
+            .project-card:nth-child(even) {
+                grid-template-columns: 1fr;
+                direction: ltr;
+            }
+
+            .project__info {
+                padding: 2.5rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .split-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-main {
+                grid-column: 1 / -1;
+            }
+
+            .piece--tall {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero__top {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .nav__links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-card);
+                border-bottom: 2px solid var(--accent-brand);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+            }
+
+            .nav__links.is-open {
+                display: flex;
+            }
+
+            .nav__toggle {
+                display: block;
+            }
+
+            .cred-row {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+                padding: 1.5rem 0;
+            }
+
+            .cred-icon {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="nav" id="nav">
+        <div class="wrapper nav__inner">
+            <a class="brand" href="#top">Ibrahim<span>.</span></a>
+            <button class="nav__toggle" id="navToggle">MENU</button>
+            <nav aria-label="Main Sections">
+                <ul class="nav__links" id="navLinks">
+                    <li><a class="nav__link" href="#about">Overview</a></li>
+                    <li><a class="nav__link" href="#projects">Projects</a></li>
+                    <li><a class="nav__link" href="#skills">Expertise</a></li>
+                    <li><a class="nav__link" href="#artifacts">Deliverables</a></li>
+                    <li><a class="nav__link" href="#reflection">Synthesis</a></li>
+                    <li><a class="nav__link" href="#education">Background</a></li>
+                    <li><a class="nav__link" href="#credentials">Documents</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="about">
+        <div class="wrapper">
+            <div class="hero__top reveal">
+                <span class="technical-label">Graphic Design Student &middot; BAU</span>
+                <div class="hero__meta">
+                    <span class="technical-label">Exp. Grad: May 2027</span>
+                    <span class="technical-label" style="margin-left: 1rem;">Beirut, Lebanon</span>
+                </div>
+            </div>
+
+            <div class="hero__title-wrapper reveal">
+                <h1>Designing <span>Identities</span><br>Crafting Visuals</h1>
+            </div>
+
+            <div class="hero__overlap-container reveal">
+                <div class="hero__image">
+                    <img src="./assets/pfp.jpeg" alt="Ibrahim Profile"
+                        onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'500\'><rect width=\'100%\' height=\'100%\' fill=\'%23EFF6FF\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'20\' font-weight=\'bold\' fill=\'%231E3A8A\' text-anchor=\'middle\'>Ibrahim Profile Image</text></svg>'">
+                </div>
+
+                <div class="hero__text-box">
+                    <p>
+                        A passionate Graphic Design student specializing in branding, layout, typography, and visual
+                        communication. Dedicated to crafting compelling visual narratives and translating client visions
+                        into impactful digital and print materials. I design with the belief that communication should
+                        be clear, striking, and memorable.
+                    </p>
+                    <a href="./assets/Ibrahim_Dakdouki.pdf" target="_blank" class="btn">
+                        View CV Document &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="section section--alt" id="projects">
+        <div class="wrapper">
+            <div class="section-header reveal">
+                <span class="tech-pill">Featured Work</span>
+                <h2>Selected Projects</h2>
+                <p>A collection of branding concepts, editorial layouts, and digital media campaigns.</p>
+            </div>
+
+            <div class="projects-wrapper">
+                <!-- Project 1 -->
+                <div class="project-card reveal">
+                    <div class="project__image">
+                        <img src="./assets/project1.jpg" alt="Corporate Branding Kit"
+                            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'600\'><rect width=\'100%\' height=\'100%\' fill=\'%23E2E8F0\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'20\' fill=\'%230F172A\' text-anchor=\'middle\'>Project 1 Image</text></svg>'">
+                    </div>
+                    <div class="project__info">
+                        <span class="project__subtitle">Sample</span>
+                        <h3 class="project__title">Corporate Branding Kit</h3>
+                        <p style="color: var(--ink-muted);">A conceptual exploration into brand visual identity,
+                            integrating strong typography systems with a comprehensive logo package.</p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card reveal">
+                    <div class="project__image">
+                        <img src="./assets/project2.jpg" alt="Editorial Magazine Layout"
+                            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'600\'><rect width=\'100%\' height=\'100%\' fill=\'%23E2E8F0\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'20\' fill=\'%230F172A\' text-anchor=\'middle\'>Project 2 Image</text></svg>'">
+                    </div>
+                    <div class="project__info">
+                        <span class="project__subtitle">Sample</span>
+                        <h3 class="project__title">Editorial Magazine Layout</h3>
+                        <p style="color: var(--ink-muted);">Magazine layout and detailed grid visualization aimed at
+                            optimizing readability and creating an immersive reading experience.</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card reveal">
+                    <div class="project__image">
+                        <img src="./assets/project3.jpg" alt="Social Media Campaign"
+                            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'600\'><rect width=\'100%\' height=\'100%\' fill=\'%23E2E8F0\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'20\' fill=\'%230F172A\' text-anchor=\'middle\'>Project 3 Image</text></svg>'">
+                    </div>
+                    <div class="project__info">
+                        <span class="project__subtitle">Sample</span>
+                        <h3 class="project__title">Digital Ad Campaign</h3>
+                        <p style="color: var(--ink-muted);">An expansive digital media design emphasizing visual
+                            hierarchy, bright focal points, and strong call-to-actions suitable for modern marketing.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="section" id="skills">
+        <div class="wrapper">
+            <div class="section-header reveal">
+                <span class="tech-pill">Expertise</span>
+                <h2>Core Competencies</h2>
+                <p>A rigorous foundation of technical software proficiency paired with essential creative and visual
+                    design skills.</p>
+            </div>
+
+            <div class="skills-grid reveal">
+                <!-- Technical Skills -->
+                <div class="skill-group">
+                    <h3>Technical Software</h3>
+                    <ul class="skill-list">
+                        <li><strong>Adobe Illustrator</strong><span>Vector & Illustration</span></li>
+                        <li><strong>Adobe Photoshop</strong><span>Image Manipulation</span></li>
+                        <li><strong>Adobe InDesign</strong><span>Layout & Print</span></li>
+                        <li><strong>Figma</strong><span>UI / UX Prototyping</span></li>
+                        <li><strong>After Effects</strong><span>Motion Graphics</span></li>
+                    </ul>
+                </div>
+
+                <!-- Design & Creativity -->
+                <div class="skill-group">
+                    <h3>Design & Creativity</h3>
+                    <ul class="skill-list">
+                        <li><strong>Branding & Identity</strong><span>Logo & Assets</span></li>
+                        <li><strong>Layout Design</strong><span>Editorial & Web</span></li>
+                        <li><strong>Typography</strong><span>Type Systems</span></li>
+                        <li><strong>UI / UX Concepts</strong><span>Wireframing</span></li>
+                        <li><strong>Visual Comm.</strong><span>Strategy</span></li>
+                    </ul>
+                </div>
+
+                <!-- Languages / Soft Skills -->
+                <div class="skill-group">
+                    <h3>Comm & Soft Skills</h3>
+                    <ul class="skill-list">
+                        <li><strong>English</strong><span>Fluent</span></li>
+                        <li><strong>Arabic</strong><span>Native</span></li>
+                        <li><strong>Arabic</strong><span>Good</span></li>
+                        <li><strong>Client Presentation</strong><span>Delivery</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MEDIA / ARTIFACTS / VIDEO ================= -->
+    <section class="section section--alt" id="artifacts">
+        <div class="wrapper">
+            <div class="section-header reveal">
+                <span class="tech-pill">Deliverables</span>
+                <h2>Project Artifacts & Visuals</h2>
+                <p>A curated selection of technical outputs, branding guidelines, and visual communication assets.</p>
+            </div>
+
+            <div class="media-layout">
+
+                <!-- Video -->
+                <div class="piece piece--video reveal">
+                    <div class="piece__frame">
+                        <div class="door-arch--wide">
+                            <video controls preload="metadata">
+                                <source src="./assets/WhatsApp Video 2026-08-21 at 13.50.20.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    </div>
+                    <div class="piece__caption">
+                        <span class="tech-pill">Video Walkthrough</span>
+                        <h3>Virtual Career Reveal</h3>
+                        <p>Interactive video case study demonstrating my virtual career.</p>
+                    </div>
+                </div>
+
+                <!-- Artifact 1 -->
+                <div class="piece piece--tall reveal">
+                    <div class="piece__frame">
+                        <div class="door-arch--tall">
+                            <img src="./assets/learning style.jpeg" alt="Visual Communication Strategy">
+                        </div>
+                    </div>
+                    <div class="piece__caption">
+                        <span class="technical-label">Figure A.</span>
+                        <h3>Visual Communication Strategy</h3>
+                        <p>An infographic detailing my approach to understanding concepts through visual diagrams,
+                            color-coding, and detailed typography selection. Combining visual materials helps me stay
+                            organized and prepare confidently for clients.</p>
+                    </div>
+                </div>
+
+                <!-- Artifact 2 -->
+                <div class="piece piece--tall reveal">
+                    <div class="piece__frame">
+                        <div class="door-arch">
+                            <img src="./assets/future plan.jpeg" alt="Print & Digital Layouts">
+                        </div>
+                    </div>
+                    <div class="piece__caption">
+                        <span class="technical-label">Figure B.</span>
+                        <h3>Future Plan</h3>
+                        <p>Visual layout of my future plan.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= REFLECTION & EDUCATION SPLIT ================= -->
+    <section class="section" id="reflection">
+        <div class="wrapper">
+            <div class="split-grid">
+
+                <!-- Reflection -->
+                <div class="reveal">
+                    <span class="tech-pill">Synthesis</span>
+                    <div class="prose-editorial">
+                        <h3>Translating Concepts to Visual Narratives</h3>
+                        <p>Through my studies in Graphic Design, I have gained foundational knowledge of visual
+                            hierarchy, color theory, and typographic principles. I am highly organized and motivated to
+                            apply this understanding to real-world print and digital media.</p>
+                        <p>I believe that participating in active design sprints and practical exposure allows me to
+                            refine my technical software skills while understanding the logistical challenges of
+                            branding and client communication in the field.</p>
+                    </div>
+                </div>
+
+                <!-- Education & Plan -->
+                <div class="reveal" id="education">
+                    <span class="tech-pill">Background & Road Map</span>
+
+                    <div class="edu-item">
+                        <h3>BA in Graphic Design</h3>
+                        <span>Beirut Arab University &middot; Exp. May 2027</span>
+                        <p style="font-size: 0.95rem; color: var(--ink-muted); margin-top: 0.5rem;">Core focus on
+                            branding, layout, typography, and visual communication.</p>
+                    </div>
+
+                    <div class="edu-item">
+                        <h3>LS Baccalaureate</h3>
+                        <span>High School</span>
+                    </div>
+
+                    <div class="edu-item">
+                        <h3>Professional Goals</h3>
+                        <span>Post-Graduation Roadmap</span>
+                        <ul class="plan-list" style="margin-top: 0.5rem;">
+                            <li>Improve advanced UI/UX skills via independent online coursework.</li>
+                            <li>Gain practical experience through agency internships.</li>
+                            <li>Build professional network attending local design exhibitions.</li>
+                            <li>Develop rapid prototyping speed and refine client presentations.</li>
+                        </ul>
+                    </div>
+
+                    <div class="edu-item">
+                        <h3>Professional Experience</h3>
+                        <span> Intern at AlMakassed Association - 27/7/2026 till 4/9/2026</span>
+                        <p>As a Graphic Design Intern, I assisted with creating and editing visual content for digital and print materials. I worked mainly with Adobe Photoshop and Illustrator, while developing my skills in branding, layout, typography, and visual communication. I also collaborated with the team to complete design tasks and gained practical experience working on real client projects.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CREDENTIALS ================= -->
+    <section class="section section--alt" id="credentials">
+        <div class="wrapper">
+            <div class="section-header reveal">
+                <span class="tech-pill">Documents</span>
+                <h2>Verified Credentials</h2>
+                <p>Quick access to my professional documentation and networks.</p>
+            </div>
+
+            <div class="cred-table reveal">
+
+                <a href="./assets/CV.pdf" target="_blank" class="cred-row">
+                    <div class="cred-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                        </svg>
+                    </div>
+                    <div class="cred-info">
+                        <h3>Curriculum Vitae</h3>
+                        <p>View complete PDF document</p>
+                    </div>
+                </a>
+
+                <a href="./assets/Cover_letter.pdf" target="_blank" class="cred-row">
+                    <div class="cred-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                        </svg>
+                    </div>
+                    <div class="cred-info">
+                        <h3>Cover Letter</h3>
+                        <p>Application Draft</p>
+                    </div>
+                </a>
+
+                <a href="https://www.linkedin.com/in/ibrahim-dakdouki-69a915419" target="_blank" class="cred-row">
+                    <div class="cred-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect x="2" y="9" width="4" height="12" />
+                            <circle cx="4" cy="4" r="2" />
+                        </svg>
+                    </div>
+                    <div class="cred-info">
+                        <h3>LinkedIn</h3>
+                        <p>Professional Portfolio & Network</p>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="wrapper">
+            <div class="footer-grid">
+                <div class="footer-main">
+                    <h2>Let's design together.</h2>
+                    <p style="margin-bottom: 2rem; color: var(--ink-muted); max-width: 400px;">Eager to connect with
+                        creative minds to bring bold ideas and fresh perspectives to life.</p>
+                    <a href="mailto:ibrahimdakdouki06@gmail.com" class="footer-mail">Contact Me</a>
+                </div>
+
+                <div>
+                    <h3>Index</h3>
+                    <ul>
+                        <li><a href="#about">Overview</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#skills">Competencies</a></li>
+                        <li><a href="#reflection">Synthesis</a></li>
+                        <li><a href="#artifacts">Artifacts</a></li>
+                        <li><a href="#education">Education & Plan</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>Direct Links</h3>
+                    <ul>
+                        <li><a href="./assets/CV.pdf" target="_blank">View Resume</a></li>
+                        <li><a href="./assets/Ibrahim Dakdouki cover letter.docx" target="_blank">Cover Letter</a></li>
+                        <li>Phone: +961 71 368 145</li>
+                        <li><a href="https://www.linkedin.com/in/ibrahim-dakdouki-69a915419">LinkedIn: Ibrahim Dakdouki</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; <span id="year">2026</span> Ibrahim Dakdouki &middot; Graphic Design Student, Beirut Arab
+                    University.</span>
+                <a href="#top" style="color: var(--ink-muted); font-weight: 600;">Back to top &uarr;</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script>
+        // Update Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Nav Toggle
+        const toggle = document.getElementById('navToggle');
+        const links = document.getElementById('navLinks');
+        toggle.addEventListener('click', () => {
+            links.classList.toggle('is-open');
+        });
+        links.addEventListener('click', () => {
+            links.classList.remove('is-open');
+        });
+
+        // Scroll Reveal
+        const revealables = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+        revealables.forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
