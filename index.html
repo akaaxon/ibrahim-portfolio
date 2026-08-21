@@ -192,7 +192,7 @@
             top: 0;
             left: 0;
             right: 0;
-            z-index: 100;
+            z-index: 999;
             height: var(--nav-h);
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
@@ -407,7 +407,7 @@
             overflow: hidden;
         }
 
-        .project__image img {
+        .project__image img, .project__image video {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -523,6 +523,7 @@
             background: var(--bg-alt);
             position: relative;
             overflow: hidden;
+            display: block; /* Allows anchor tag to fill space */
         }
 
         .piece--video .piece__frame {
@@ -834,12 +835,14 @@
                 top: 100%;
                 left: 0;
                 width: 100%;
-                background: var(--bg-card);
+                background: #FFFFFF; /* FIXED: Solid white background for mobile menu */
+                border-top: 2px solid var(--accent-brand); /* FIXED: Solid top border */
                 border-bottom: 2px solid var(--accent-brand);
                 flex-direction: column;
                 padding: 2rem;
                 gap: 1.5rem;
-                box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+                box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+                z-index: 999; /* Ensure it stays above everything */
             }
 
             .nav__links.is-open {
@@ -912,7 +915,7 @@
                         into impactful digital and print materials. I design with the belief that communication should
                         be clear, striking, and memorable.
                     </p>
-                    <a href="./assets/Ibrahim_Dakdouki.pdf" target="_blank" class="btn">
+                    <a href="./assets/CV.pdf" target="_blank" class="btn">
                         View CV Document &rarr;
                     </a>
                 </div>
@@ -982,6 +985,17 @@
                         <h3 class="project__title">Infographics</h3>
                         <p style="color: var(--ink-muted);">This Project talks about olive oil in general ( since beginning till now )
                         </p>
+                    </div>
+                </div>
+                   <!-- Project 5 -->
+                <div class="project-card reveal">
+                    <div class="project__image">
+                        <img src="./assets/5.jpeg" alt="Social Media Campaign"
+                            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'600\'><rect width=\'100%\' height=\'100%\' fill=\'%23E2E8F0\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'20\' fill=\'%230F172A\' text-anchor=\'middle\'>Project 3 Image</text></svg>'">
+                    </div>
+                    <div class="project__info">
+                        <span class="project__subtitle">InfoGraphics</span>
+                        <h3 class="project__title">Infographics Project</h3>
                     </div>
                 </div>
             </div>
@@ -1063,13 +1077,13 @@
                     </div>
                 </div>
 
-                <!-- Artifact 1 -->
+                <!-- Artifact 1 (FIXED CLICKABLE IMAGE) -->
                 <div class="piece piece--tall reveal">
-                    <div class="piece__frame">
+                    <a href="./assets/learning style.jpeg" target="_blank" class="piece__frame">
                         <div class="door-arch--tall">
                             <img src="./assets/learning style.jpeg" alt="Visual Communication Strategy">
                         </div>
-                    </div>
+                    </a>
                     <div class="piece__caption">
                         <span class="technical-label">Figure A.</span>
                         <h3>Visual Communication Strategy</h3>
@@ -1079,13 +1093,13 @@
                     </div>
                 </div>
 
-                <!-- Artifact 2 -->
+                <!-- Artifact 2 (FIXED CLICKABLE IMAGE) -->
                 <div class="piece piece--tall reveal">
-                    <div class="piece__frame">
+                    <a href="./assets/future plan.jpeg" target="_blank" class="piece__frame">
                         <div class="door-arch">
                             <img src="./assets/future plan.jpeg" alt="Print & Digital Layouts">
                         </div>
-                    </div>
+                    </a>
                     <div class="piece__caption">
                         <span class="technical-label">Figure B.</span>
                         <h3>Future Plan</h3>
@@ -1128,7 +1142,7 @@
                     </div>
 
                     <div class="edu-item">
-                        <h3>LS Baccalaureate</h3>
+                        <h3>GS Baccalaureate</h3>
                         <span>High School</span>
                     </div>
 
@@ -1182,7 +1196,7 @@
                     </div>
                 </a>
 
-                <a href="./assets/Cover_letter.pdf" target="_blank" class="cred-row">
+                <a href="./assets/Ibrahim Dakdouki cover letter.docx" target="_blank" class="cred-row">
                     <div class="cred-icon">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
