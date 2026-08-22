@@ -18,7 +18,7 @@
 
     <style>
         /* ============================================================
-           DESIGN TOKENS — LIGHT NAVY BLUE & CRISP WHITE
+           LIGHT NAVY BLUE & CRISP WHITE
            ============================================================ */
         :root {
             /* Palette: White & Light Navy Blue Focus */
@@ -489,9 +489,7 @@
             color: var(--ink-muted);
         }
 
-        /* ============================================================
-           MEDIA / ARTIFACTS
-           ============================================================ */
+       
         .media-layout {
             display: grid;
             grid-template-columns: repeat(12, 1fr);
@@ -623,9 +621,7 @@
             top: -4px;
         }
 
-        /* ============================================================
-           CREDENTIALS
-           ============================================================ */
+  
         .cred-table {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -761,9 +757,7 @@
             transform: none;
         }
 
-        /* ============================================================
-           RESPONSIVE (IMPROVED MOBILE)
-           ============================================================ */
+    
         @media (max-width: 1024px) {
             .hero__overlap-container {
                 flex-direction: column;
@@ -833,14 +827,14 @@
                 top: 100%;
                 left: 0;
                 width: 100%;
-                background: #FFFFFF; /* FIXED: Solid white background for mobile menu */
-                border-top: 2px solid var(--accent-brand); /* FIXED: Solid top border */
+                background: #FFFFFF; 
+                border-top: 2px solid var(--accent-brand);
                 border-bottom: 2px solid var(--accent-brand);
                 flex-direction: column;
                 padding: 2rem;
                 gap: 1.5rem;
                 box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
-                z-index: 999; /* Ensure it stays above everything */
+                z-index: 999; 
             }
 
             .nav__links.is-open {
@@ -866,7 +860,6 @@
 
 <body>
 
-    <!-- ================= NAVBAR ================= -->
     <header class="nav" id="nav">
         <div class="wrapper nav__inner">
             <a class="brand" href="#top">Ibrahim<span>.</span></a>
